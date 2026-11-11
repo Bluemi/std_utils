@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -e
+
 # for more information visit: https://doku.tid.dfn.de/en:eduroam:easyroam
 
 if [ -z "$1" ]; then
