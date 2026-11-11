@@ -6,6 +6,7 @@
 - /Desktop/
 - /video/
 - /apps/
+- /Strata/
 - /snap/
 - /projects/app/flutter-codelabs/
 - /Bruno/
