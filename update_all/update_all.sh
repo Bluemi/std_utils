@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 echo "--- updating system packages ---"
 MAKEFLAGS="-j$(nproc)" sudo pacman -Syu --noconfirm

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 sudo tee /etc/security/limits.d/audio.conf <<'EOF'
 @audio   -  rtprio   95

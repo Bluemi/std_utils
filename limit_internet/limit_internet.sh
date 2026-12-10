@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # Configuration
 INTERFACE="wlan0" # Change to your interface (check with 'ip link')

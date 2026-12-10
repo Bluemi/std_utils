@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 FILES_TO_CLEAR="/tmp/notebooks_to_clear"
 

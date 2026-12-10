@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # unplug FireWire, plug the USB‑B port to a USB‑2.0 controller
 sudo modprobe snd-usb-audio               # autoloads on hot‑plug

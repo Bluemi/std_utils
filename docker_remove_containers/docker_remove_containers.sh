@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 CONTAINERS=$(docker ps -a -q)
 if [ -n "$CONTAINERS" ]; then

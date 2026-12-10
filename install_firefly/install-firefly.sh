@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 sudo pacman -Syu            # full upgrade
 # sudo pacman -S --needed linux-rt linux-rt-headers   # low‑latency kernel (optional)

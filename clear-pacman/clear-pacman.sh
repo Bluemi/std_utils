@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 PACKAGES=$(pacman -Qtdq)
 if [ -n "$PACKAGES" ]; then

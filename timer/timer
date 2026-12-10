@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 function beep() {
 	paplay "$HOME/.local/etc/timer/complete.oga"

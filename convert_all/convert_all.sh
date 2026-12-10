@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 from=wav
 to=mp3

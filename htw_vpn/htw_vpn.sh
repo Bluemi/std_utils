@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # AUTHFILE="$HOME/.local/etc/htw_vpn/auth.txt"
 # 
