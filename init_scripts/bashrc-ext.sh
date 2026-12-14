@@ -75,5 +75,5 @@ function merge_history() {
 trap merge_history EXIT
 
 if [ -z "$SSH_CLIENT" ]; then
-	set-x-settings
+	set-x-settings 2>/dev/null
 fi

@@ -12,24 +12,28 @@ fi
 
 CERT="$1"
 
+read -sp "Define a password: " password
+echo
+
 echo "### creating client cert ###"
 echo "Bei Import Passwort einfach <Enter> drücken"
-openssl pkcs12 -in "${CERT}" -legacy -nokeys > easyroam_client_cert.pem
+openssl pkcs12 -in "${CERT}" -legacy -nokeys -passin pass:"" > easyroam_client_cert.pem
 
 echo -e "\n### creating client key ###"
 echo "Bei Import Passwort einfach <Enter> drücken"
 echo "Bei Passphrase ein Passwort festlegen"
-openssl pkcs12 -legacy -in "${CERT}" -nodes -nocerts | openssl rsa -aes256 -out easyroam_client_key.pem
+openssl pkcs12 -legacy -in "${CERT}" -nodes -nocerts -passin pass:"" | openssl rsa -aes256 -passout pass:"$password" -out easyroam_client_key.pem
 
 echo -e "\n### creating root cert ###"
 echo "Bei Import Passwort einfach <Enter> drücken"
 echo "Bei Passphrase oberes Passwort verwenden"
-openssl pkcs12 -in "${CERT}" -legacy -cacerts > easyroam_root_ca.pem
+openssl pkcs12 -in "${CERT}" -legacy -cacerts -passin pass:"" > easyroam_root_ca.pem
 
 echo -e "\n### extracting CN_NAME ###"
-CN_NAME=$(openssl pkcs12 -info -in "${CERT}" -legacy -nodes 2> /dev/null | grep "subject=CN" | cut -d " " -f 3)
+CN_NAME=$(openssl pkcs12 -info -passin pass:"" -in "${CERT}" -legacy -nodes 2> /dev/null | grep "subject=CN" | cut -d " " -f 3)
 CN_NAME=${CN_NAME::-1}
 echo "CN_NAME: ${CN_NAME}"
+
 
 echo -e "\n### extracting netctl config \"easyroam\" ###"
 echo "description='easyroam connection'" > easyroam
@@ -46,7 +50,7 @@ echo "    'identity=\"${CN_NAME}\"'   # Hier muss der CN (Common Name) aus dem e
 echo "    'client_cert=\"/etc/netctl/cert/easyroam_client_cert.pem\"'" >> easyroam
 echo "    'altsubject_match=\"DNS:easyroam.eduroam.de\"'" >> easyroam
 echo "    'private_key=\"/etc/netctl/cert/easyroam_client_key.pem\"'" >> easyroam
-echo "    'private_key_passwd=\"PASSWORD\"'" >> easyroam
+echo "    'private_key_passwd=\"$password\"'" >> easyroam
 echo "    'ca_cert=\"/etc/netctl/cert/easyroam_root_ca.pem\"'" >> easyroam
 echo "    'ca_cert2=\"/etc/netctl/cert/easyroam_root_ca.pem\"'" >> easyroam
 echo ")" >> easyroam
@@ -56,3 +60,13 @@ mv *.pem cert
 
 echo -e "\nPlease replace PASSWORD in easyroam config and check if identity=CN_NAME matches the CNNAME from easyroam_client_cert.pem"
 echo -e "Use \n    openssl x509 -noout -subject -in cert/easyroam_client_cert.pem\n"
+
+# installing certificate at /etc/netctl/
+sudo rm -fr /etc/netctl/old
+sudo mkdir -p /etc/netctl/old
+sudo mv /etc/netctl/cert /etc/netctl/old/
+sudo mv /etc/netctl/easyroam /etc/netctl/old/
+sudo cp ./easyroam /etc/netctl/
+sudo cp -r ./cert /etc/netctl/
+sudo chown -R root:root /etc/netctl/cert
+sudo chown root:root /etc/netctl/easyroam
