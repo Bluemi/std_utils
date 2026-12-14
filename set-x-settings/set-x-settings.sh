@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 delay=0
 if [ "$1" = "-d" ] && [ -n "$2" ]; then

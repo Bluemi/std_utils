@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # source bashrc-ext.sh in $HOME/.bashrc
 INSTALL_TARGET="$HOME/.bashrc"

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 commit_message="minor changes"
 

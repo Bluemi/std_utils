@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 EXCLUDE_FILE="$HOME/.local/etc/backup_now/excludes.txt"
 
