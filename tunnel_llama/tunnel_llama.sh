@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-HOST="$1:-bb"
+HOST="${1:-bb}"
 REMOTE_PORT=4444
 LOCAL_PORT=4444
 
 if [ "$HOST" != "bb" ]; then
-		LOCAL_PORT=4443
+    LOCAL_PORT=4443
 fi
 
 cleanup() {
