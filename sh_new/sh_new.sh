@@ -28,7 +28,7 @@ if [ -f "$filename" ]; then
 	exit 1
 fi
 
-echo "#!/bin/bash" > "$filename"
+echo "#!/usr/bin/env bash" > "$filename"
 echo "" >> "$filename"
 echo "" >> "$filename"
 
